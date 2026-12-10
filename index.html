@@ -1,198 +1,403 @@
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Burger Drwala</title>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Burger Drwala</title>
 
-  
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-  <div class="strona">
-
-    <div class="pasek-boczny">
-      <button class="przycisk-ikona" type="button">
-        <img class="ikona" width="24" height="24" src="ikona-menu.svg" alt="Menu">
-      </button>
-      <button class="przycisk-ikona" type="button">
-        <img class="ikona" width="24" height="24" src="ikona-szukaj.svg" alt="Szukaj">
-      </button>
-    </div>
-
-    <div class="zawartosc">
-
-
-      <div class="naglowek">
-        <div class="menu-glowne">
-          <a class="menu-link" href="#">Home</a>
-          <a class="menu-link menu-link-aktywny" href="#">Products</a>
-          <a class="menu-link" href="#">Recipes</a>
-          <a class="menu-link" href="#">About</a>
-        </div>
-
-        <div class="konto">
-          <a class="przycisk przycisk-logowanie" href="#">Log in</a>
-          <a class="przycisk przycisk-rejestracja" href="#">Sign up</a>
-        </div>
+    <link rel="stylesheet" href="normalize.css" />
+    <link rel="stylesheet" href="reset.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="naglowek">
+      <div class="pasek-narzedzi">
+        <button
+          class="przycisk-ikona przycisk-ikona--menu"
+          type="button"
+          aria-label="Open menu"
+        >
+          <img
+            class="ikona"
+            src="ikona-menu.svg"
+            width="20"
+            height="20"
+            alt=""
+          />
+        </button>
+        <button
+          class="przycisk-ikona przycisk-ikona--szukaj"
+          type="button"
+          aria-label="Search"
+        >
+          <img
+            class="ikona"
+            src="ikona-szukaj.svg"
+            width="20"
+            height="20"
+            alt=""
+          />
+        </button>
       </div>
 
+      <nav class="menu-glowne" aria-label="Main">
+        <ul class="menu-glowne__lista">
+          <li><a class="menu-glowne__link" href="#">Home</a></li>
+          <li>
+            <a
+              class="menu-glowne__link menu-glowne__link--aktywny"
+              href="#produkty"
+              aria-current="page"
+              >Products</a
+            >
+          </li>
+          <li><a class="menu-glowne__link" href="#">Recipes</a></li>
+          <li><a class="menu-glowne__link" href="#">About</a></li>
+        </ul>
+      </nav>
 
-      <div class="produkty">
+      <div class="konto">
+        <a class="przycisk przycisk--logowanie" href="#">Log in</a>
+        <a class="przycisk przycisk--rejestracja" href="#">Sign up</a>
+      </div>
+    </header>
 
-        
-        <div class="wybrany-burger">
-          <div class="wybrany-burger-gora">
-            <div class="kropki">
-              <div class="kropka kropka-aktywna"></div>
-              <div class="kropka"></div>
-              <div class="kropka"></div>
-              <div class="kropka"></div>
-            </div>
+    <main class="zawartosc">
+      <div class="produkty" id="produkty">
+        <article class="karta karta--glowna">
+          <div class="kropki" aria-hidden="true">
+            <span class="kropka kropka--aktywna"></span>
+            <span class="kropka"></span>
+            <span class="kropka"></span>
+            <span class="kropka"></span>
+          </div>
+          <img
+            class="karta__zdjecie"
+            src="classic.svg"
+            width="240"
+            height="178"
+            alt="Classic burger with bacon, cheddar, onion and tomato"
+          />
+
+          <div class="karta__tresc">
             <div class="kalorie">
-              <div class="kalorie-liczba">472</div>
-              <div class="kalorie-jednostka">kcal</div>
+              <span class="kalorie__liczba">472</span>
+              <span class="kalorie__jednostka">kcal</span>
+            </div>
+            <h1 class="karta__nazwa">Classic Burger Drwal</h1>
+
+            <ul class="wartosci-odzywcze">
+              <li class="wartosci-odzywcze__pozycja">
+                Fat – <strong>26 g</strong>
+              </li>
+              <li class="wartosci-odzywcze__pozycja">
+                Saturates – <strong>10 g</strong>
+              </li>
+              <li class="wartosci-odzywcze__pozycja">
+                Sugars – <strong>18 g</strong>
+              </li>
+              <li class="wartosci-odzywcze__pozycja">
+                Salt – <strong>1 g</strong>
+              </li>
+            </ul>
+
+            <p class="karta__opis">
+              The classic burger is an all-time BBQ favourite. Juicy beef
+              patties with crispy bacon, cheddar, onion, tomato and fresh
+              lettuce, all tucked into a toasted sesame bun.
+            </p>
+
+            <div class="karta__zamowienie">
+              <div class="ilosc">
+                <button
+                  class="ilosc__przycisk ilosc__przycisk--minus"
+                  type="button"
+                  aria-label="Decrease quantity"
+                  disabled
+                >
+                  −
+                </button>
+                <span class="ilosc__liczba" aria-live="polite">0</span>
+                <button
+                  class="ilosc__przycisk ilosc__przycisk--plus"
+                  type="button"
+                  aria-label="Increase quantity"
+                >
+                  +
+                </button>
+              </div>
+              <p class="cena">$16</p>
+              <button class="przycisk przycisk--dodaj" type="button">
+                <img
+                  class="ikona"
+                  src="ikona-koszyk.svg"
+                  width="20"
+                  height="20"
+                  alt=""
+                />
+                <span class="przycisk__tekst">Add to Cart</span>
+              </button>
             </div>
           </div>
+        </article>
 
-          <img class="wybrany-burger-zdjecie" src="classic.svg" alt="Classic Burger">
+        <section class="inne-burgery" aria-labelledby="inne-burgery-tytul">
+          <h2 class="inne-burgery__tytul" id="inne-burgery-tytul">
+            More burgers
+          </h2>
 
-          <div class="wybrany-burger-nazwa">Classic Burger</div>
+          <div class="inne-burgery__lista">
+            <article class="karta karta--mala">
+              <div class="kropki" aria-hidden="true">
+                <span class="kropka kropka--aktywna"></span>
+                <span class="kropka"></span>
+                <span class="kropka"></span>
+                <span class="kropka"></span>
+              </div>
+              <img
+                class="karta__zdjecie"
+                src="double.svg"
+                width="240"
+                height="194"
+                alt="Double burger with two beef patties and melted cheddar"
+              />
+              <div class="karta__tresc">
+                <div class="kalorie">
+                  <span class="kalorie__liczba">326</span>
+                  <span class="kalorie__jednostka">kcal</span>
+                </div>
+                <h3 class="karta__nazwa">Podwojny Burger Drwala</h3>
+                <p class="karta__opis">
+                  Two beef patties, double cheddar, tomato and crisp lettuce.
+                </p>
+                <div class="karta__zamowienie">
+                  <div class="ilosc">
+                    <button
+                      class="ilosc__przycisk ilosc__przycisk--minus"
+                      type="button"
+                      aria-label="Decrease quantity"
+                      disabled
+                    >
+                      −
+                    </button>
+                    <span class="ilosc__liczba" aria-live="polite">0</span>
+                    <button
+                      class="ilosc__przycisk ilosc__przycisk--plus"
+                      type="button"
+                      aria-label="Increase quantity"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <p class="cena">$18</p>
+                  <button
+                    class="przycisk przycisk--koszyk"
+                    type="button"
+                    aria-label="Add Double Burger to cart"
+                  >
+                    <img
+                      class="ikona"
+                      src="ikona-koszyk.svg"
+                      width="20"
+                      height="20"
+                      alt=""
+                    />
+                  </button>
+                </div>
+              </div>
+            </article>
 
-          <div class="wartosci-odzywcze">
-            <div class="wartosc-odzywcza">Fat – <b>26 g</b></div>
-            <div class="wartosc-odzywcza">Saturates – <b>10 g</b></div>
-            <div class="wartosc-odzywcza">Sugars – <b>18 g</b></div>
-            <div class="wartosc-odzywcza">Salt – <b>1 g</b></div>
-          </div>
+            <article class="karta karta--mala">
+              <div class="kropki" aria-hidden="true">
+                <span class="kropka kropka--aktywna"></span>
+                <span class="kropka"></span>
+                <span class="kropka"></span>
+                <span class="kropka"></span>
+              </div>
+              <img
+                class="karta__zdjecie"
+                src="green.svg"
+                width="240"
+                height="150"
+                alt="Green burger with a spinach bun and crispy chicken"
+              />
+              <div class="karta__tresc">
+                <div class="kalorie">
+                  <span class="kalorie__liczba">218</span>
+                  <span class="kalorie__jednostka">kcal</span>
+                </div>
+                <h3 class="karta__nazwa">Green Burger Drwal</h3>
+                <p class="karta__opis">
+                  Spinach bun, crispy chicken, fresh herbs and lemon mayo.
+                </p>
+                <div class="karta__zamowienie">
+                  <div class="ilosc">
+                    <button
+                      class="ilosc__przycisk ilosc__przycisk--minus"
+                      type="button"
+                      aria-label="Decrease quantity"
+                      disabled
+                    >
+                      −
+                    </button>
+                    <span class="ilosc__liczba" aria-live="polite">0</span>
+                    <button
+                      class="ilosc__przycisk ilosc__przycisk--plus"
+                      type="button"
+                      aria-label="Increase quantity"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <p class="cena">$20</p>
+                  <button
+                    class="przycisk przycisk--koszyk"
+                    type="button"
+                    aria-label="Add Green Burger to cart"
+                  >
+                    <img
+                      class="ikona"
+                      src="ikona-koszyk.svg"
+                      width="20"
+                      height="20"
+                      alt=""
+                    />
+                  </button>
+                </div>
+              </div>
+            </article>
 
-          <div class="wybrany-burger-zamowienie">
-            <div class="ilosc">
-              <button class="ilosc-minus" type="button">−</button>
-              <div class="ilosc-liczba">0</div>
-              <button class="ilosc-plus" type="button">+</button>
-            </div>
-            
-            <div class="cena cena-duza">$16</div>
-            <button class="przycisk przycisk-dodaj-do-koszyka" type="button">
-             
-              <div class="przycisk-tekst">Add to Cart</div>
-            </button>
-          </div>
-        </div>
-        <div class="inne-burgery">
-          <div class="inne-burgery-tytul">More burgers</div>
+            <article class="karta karta--mala">
+              <div class="kropki" aria-hidden="true">
+                <span class="kropka kropka--aktywna"></span>
+                <span class="kropka"></span>
+                <span class="kropka"></span>
+                <span class="kropka"></span>
+              </div>
+              <img
+                class="karta__zdjecie"
+                src="chili.svg"
+                width="240"
+                height="154"
+                alt="Taj Chili burger with a beetroot bun and spicy beef"
+              />
+              <div class="karta__tresc">
+                <div class="kalorie">
+                  <span class="kalorie__liczba">280</span>
+                  <span class="kalorie__jednostka">kcal</span>
+                </div>
+                <h3 class="karta__nazwa">Taj Chili Burger Drwal</h3>
+                <p class="karta__opis">
+                  Beetroot bun, spicy beef, pickled onion and mango chili sauce.
+                </p>
+                <div class="karta__zamowienie">
+                  <div class="ilosc">
+                    <button
+                      class="ilosc__przycisk ilosc__przycisk--minus"
+                      type="button"
+                      aria-label="Decrease quantity"
+                      disabled
+                    >
+                      −
+                    </button>
+                    <span class="ilosc__liczba" aria-live="polite">0</span>
+                    <button
+                      class="ilosc__przycisk ilosc__przycisk--plus"
+                      type="button"
+                      aria-label="Increase quantity"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <p class="cena">$22</p>
+                  <button
+                    class="przycisk przycisk--koszyk"
+                    type="button"
+                    aria-label="Add Taj Chili Burger to cart"
+                  >
+                    <img
+                      class="ikona"
+                      src="ikona-koszyk.svg"
+                      width="20"
+                      height="20"
+                      alt=""
+                    />
+                  </button>
+                </div>
+              </div>
+            </article>
 
-          <div class="inne-burgery-lista">
-
-        <div class="karta-burgera">
-          <div class="kropki">
-            <div class="kropka kropka-aktywna"></div>
-            <div class="kropka"></div>
-            <div class="kropka"></div>
-            <div class="kropka"></div>
+            <article class="karta karta--mala">
+              <div class="kropki" aria-hidden="true">
+                <span class="kropka kropka--aktywna"></span>
+                <span class="kropka"></span>
+                <span class="kropka"></span>
+                <span class="kropka"></span>
+              </div>
+              <img
+                class="karta__zdjecie"
+                src="healthy.svg"
+                width="240"
+                height="172"
+                alt="Healthy burger with grilled chicken and avocado sauce"
+              />
+              <div class="karta__tresc">
+                <div class="kalorie">
+                  <span class="kalorie__liczba">312</span>
+                  <span class="kalorie__jednostka">kcal</span>
+                </div>
+                <h3 class="karta__nazwa">Healthy Burger Drwala</h3>
+                <p class="karta__opis">
+                  Grilled chicken, avocado sauce, tomato and baby spinach.
+                </p>
+                <div class="karta__zamowienie">
+                  <div class="ilosc">
+                    <button
+                      class="ilosc__przycisk ilosc__przycisk--minus"
+                      type="button"
+                      aria-label="Decrease quantity"
+                      disabled
+                    >
+                      −
+                    </button>
+                    <span class="ilosc__liczba" aria-live="polite">0</span>
+                    <button
+                      class="ilosc__przycisk ilosc__przycisk--plus"
+                      type="button"
+                      aria-label="Increase quantity"
+                    >
+                      +
+                    </button>
+                  </div>
+                  <p class="cena">$14</p>
+                  <button
+                    class="przycisk przycisk--koszyk"
+                    type="button"
+                    aria-label="Add Healthy Burger to cart"
+                  >
+                    <img
+                      class="ikona"
+                      src="ikona-koszyk.svg"
+                      width="20"
+                      height="20"
+                      alt=""
+                    />
+                  </button>
+                </div>
+              </div>
+            </article>
           </div>
-          <div class="kalorie">
-            <div class="kalorie-liczba">326</div>
-            <div class="kalorie-jednostka">kcal</div>
-          </div>
-          <img class="karta-burgera-zdjecie" src="double.svg" alt="Double Burger">
-          <div class="karta-burgera-nazwa">Double Burger</div>
-          <div class="karta-burgera-zamowienie">
-            <div class="ilosc">
-              <button class="ilosc-minus" type="button">−</button>
-              <div class="ilosc-liczba">0</div>
-              <button class="ilosc-plus" type="button">+</button>
-            </div>
-            <div class="cena">$18</div>
-            <button class="przycisk-koszyk" type="button">
-            </button>
-          </div>
-        </div>
-
-        <div class="karta-burgera">
-          <div class="kropki">
-            <div class="kropka kropka-aktywna"></div>
-            <div class="kropka"></div>
-            <div class="kropka"></div>
-            <div class="kropka"></div>
-          </div>
-          <div class="kalorie">
-            <div class="kalorie-liczba">218</div>
-            <div class="kalorie-jednostka">kcal</div>
-          </div>
-          <img class="karta-burgera-zdjecie" src="green.svg" alt="Green Burger">
-          <div class="karta-burgera-nazwa">Green Burger</div>
-          <div class="karta-burgera-zamowienie">
-            <div class="ilosc">
-              <button class="ilosc-minus" type="button">−</button>
-              <div class="ilosc-liczba">0</div>
-              <button class="ilosc-plus" type="button">+</button>
-            </div>
-            <div class="cena">$20</div>
-            <button class="przycisk-koszyk" type="button">
-            </button>
-          </div>
-        </div>
-
-        <div class="karta-burgera">
-          <div class="kropki">
-            <div class="kropka kropka-aktywna"></div>
-            <div class="kropka"></div>
-            <div class="kropka"></div>
-            <div class="kropka"></div>
-          </div>
-          <div class="kalorie">
-            <div class="kalorie-liczba">280</div>
-            <div class="kalorie-jednostka">kcal</div>
-          </div>
-          <img class="karta-burgera-zdjecie" src="chili.svg" alt="Taj Chili Burger">
-          <div class="karta-burgera-nazwa">Taj Chili Burger</div>
-          <div class="karta-burgera-zamowienie">
-            <div class="ilosc">
-              <button class="ilosc-minus" type="button">−</button>
-              <div class="ilosc-liczba">0</div>
-              <button class="ilosc-plus" type="button">+</button>
-            </div>
-            <div class="cena">$22</div>
-            <button class="przycisk-koszyk" type="button">
-            </button>
-          </div>
-        </div>
-
-        <div class="karta-burgera">
-          <div class="kropki">
-            <div class="kropka kropka-aktywna"></div>
-            <div class="kropka"></div>
-            <div class="kropka"></div>
-            <div class="kropka"></div>
-          </div>
-          <div class="kalorie">
-            <div class="kalorie-liczba">312</div>
-            <div class="kalorie-jednostka">kcal</div>
-          </div>
-          <img class="karta-burgera-zdjecie" src="healthy.svg" alt="Healthy Burger">
-          <div class="karta-burgera-nazwa">Healthy Burger</div>
-          <div class="karta-burgera-zamowienie">
-            <div class="ilosc">
-              <button class="ilosc-minus" type="button">−</button>
-              <div class="ilosc-liczba">0</div>
-              <button class="ilosc-plus" type="button">+</button>
-            </div>
-            <div class="cena">$14</div>
-            <button class="przycisk-koszyk" type="button">
-            
-          </div>
-        </div>
-
-          </div>
-        </div>
-
+        </section>
       </div>
-    </div>
-  </div>
-(java script)
-</body>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
 </html>

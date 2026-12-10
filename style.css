@@ -1,0 +1,737 @@
+:root {
+  /* paleta kolorów */
+  --kolor-tlo: #ffffff;
+  --kolor-powierzchnia: #f5f5f5;
+  --kolor-licznik: #efefef;
+  --kolor-licznik-ciemny: #e6e6e6;
+  --kolor-ramka: #e6e6e6;
+  --kolor-tekst: #1a1a1a;
+  --kolor-tekst-opis: #555555;
+  --kolor-tekst-szary: #666666;
+  --kolor-nieaktywny: #8a8a8a;
+
+  --kolor-zielony: #1a7a3e;
+  --kolor-zielony-jasny: #e3f1e6;
+  --kolor-zielony-hover: #d2e8d7;
+
+  --kolor-pomaranczowy: #c4430d;
+  --kolor-pomaranczowy-ciemny: #a83709;
+  --kolor-pomaranczowy-jasny: #fde8e3;
+  --kolor-pomaranczowy-jasny-hover: #fbd6cc;
+
+  --kolor-kropka: #d6d6d6;
+  --kolor-kropka-aktywna: #e8573a;
+
+  --czcionka-tekst: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --czcionka-interfejs: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  --szerokosc-paska: 5.625rem;
+  --odstep: 1.25rem;
+  --promien-duzy: 2.25rem;
+  --promien-sredni: 1.75rem;
+  --promien-maly: 0.75rem;
+  --promien-przycisku: 0.875rem;
+
+  /* efekty */
+  --przejscie: 0.2s ease;
+  --cien-karty: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.08);
+}
+
+body {
+  padding-left: var(--szerokosc-paska); /* miejsce na stały pasek boczny */
+  font-family: var(--czcionka-tekst);
+  line-height: 1.5;
+  color: var(--kolor-tekst);
+  background: var(--kolor-tlo);
+}
+
+img {
+  display: block;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--kolor-zielony);
+  outline-offset: 2px;
+}
+
+.ikona {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.naglowek {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.8rem 2.5rem 2rem 4rem;
+  background: var(--kolor-tlo);
+}
+
+.pasek-narzedzi {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--szerokosc-paska);
+  padding-top: 2rem;
+  border-right: 1px solid var(--kolor-ramka);
+  background: var(--kolor-tlo);
+}
+
+.przycisk-ikona {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: var(--promien-maly);
+  transition: background var(--przejscie);
+}
+
+.przycisk-ikona:hover {
+  background: var(--kolor-licznik-ciemny);
+}
+
+.przycisk-ikona--szukaj {
+  order: 1;
+}
+
+.przycisk-ikona--menu {
+  order: 2;
+  margin-top: 13rem;
+  background: var(--kolor-powierzchnia);
+}
+
+.menu-glowne__lista {
+  display: flex;
+  gap: 2.6rem;
+}
+
+.menu-glowne__link {
+  position: relative;
+  font-weight: 700;
+  transition: color var(--przejscie);
+}
+
+.menu-glowne__link:hover,
+.menu-glowne__link--aktywny {
+  color: var(--kolor-zielony);
+}
+
+.menu-glowne__link--aktywny::before {
+  content: "";
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--kolor-zielony);
+  transform: translateX(-50%);
+}
+
+.konto {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.przycisk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  padding: 0.8em 1.75em;
+  border-radius: var(--promien-przycisku);
+  font-weight: 700;
+  line-height: 1.2;
+  transition:
+    background var(--przejscie),
+    transform var(--przejscie);
+}
+
+.przycisk:hover {
+  transform: translateY(-2px);
+}
+
+.przycisk:active {
+  transform: scale(0.97);
+}
+
+.przycisk--logowanie {
+  color: #fff;
+  background: var(--kolor-pomaranczowy);
+}
+
+.przycisk--logowanie:hover {
+  background: var(--kolor-pomaranczowy-ciemny);
+}
+
+.przycisk--rejestracja {
+  color: var(--kolor-pomaranczowy);
+  background: var(--kolor-pomaranczowy-jasny);
+}
+
+.przycisk--rejestracja:hover {
+  background: var(--kolor-pomaranczowy-jasny-hover);
+}
+
+.przycisk--dodaj,
+.przycisk--koszyk {
+  font-family: var(--czcionka-interfejs);
+  color: var(--kolor-zielony);
+  background: var(--kolor-zielony-jasny);
+}
+
+.przycisk--dodaj:hover,
+.przycisk--koszyk:hover {
+  background: var(--kolor-zielony-hover);
+}
+
+.przycisk--dodaj {
+  padding: 0.85em 1.4em;
+  font-weight: 600;
+}
+
+.przycisk__tekst {
+  padding-left: 0.75em;
+  white-space: nowrap;
+  border-left: 1px solid rgba(26, 122, 62, 0.3);
+}
+
+.przycisk--koszyk {
+  flex-shrink: 0;
+  width: 2.625rem;
+  height: 2.625rem;
+  padding: 0;
+  border-radius: var(--promien-maly);
+}
+
+.kropki {
+  position: absolute;
+  top: var(--kropki-gora);
+  left: var(--kropki-bok);
+  display: flex;
+  gap: 6px;
+}
+
+.kropka {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--kolor-kropka);
+}
+
+.kropki > .kropka--aktywna {
+  background: var(--kolor-kropka-aktywna);
+}
+
+.kalorie {
+  position: absolute;
+  top: var(--kalorie-gora);
+  right: var(--kalorie-bok);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--kalorie-rozmiar);
+  height: var(--kalorie-rozmiar);
+  border: 1px solid var(--kolor-ramka);
+  border-radius: 50%;
+  background: var(--kolor-tlo);
+  font-family: var(--czcionka-interfejs);
+  line-height: 1.15;
+}
+
+.kalorie__liczba {
+  font-size: var(--kalorie-czcionka);
+  font-weight: 700;
+}
+
+.kalorie__jednostka {
+  font-size: calc(var(--kalorie-czcionka) - 0.1875rem);
+  color: var(--kolor-tekst-szary);
+}
+
+.ilosc {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: var(--ilosc-odstep);
+  border-radius: var(--promien-przycisku);
+  background: var(--ilosc-tlo);
+  font-family: var(--czcionka-interfejs);
+  font-weight: 600;
+}
+
+.ilosc__przycisk {
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--kolor-zielony);
+  transition: transform var(--przejscie);
+}
+
+.ilosc__przycisk:not(:disabled):hover {
+  transform: scale(1.3);
+}
+
+.ilosc__przycisk:disabled {
+  color: var(--kolor-nieaktywny);
+  cursor: default;
+}
+
+.ilosc__liczba {
+  min-width: 1ch;
+  text-align: center;
+}
+
+.cena {
+  margin-left: auto;
+  font-family: var(--czcionka-interfejs);
+  font-size: var(--cena-rozmiar);
+  font-weight: 700;
+}
+
+.zawartosc {
+  padding: 0 2.5rem 3rem 2.9rem;
+}
+
+.produkty {
+  display: flex;
+  gap: var(--odstep);
+}
+
+.inne-burgery {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.inne-burgery__tytul {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.inne-burgery__lista {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: stretch;
+  gap: var(--odstep);
+}
+
+.karta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--promien-duzy);
+}
+
+.karta__tresc {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.karta__nazwa {
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.karta__zamowienie {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.7rem;
+}
+
+.karta__zdjecie {
+  transition: transform 0.3s ease;
+}
+
+.karta__zdjecie:hover {
+  transform: scale(1.04) rotate(-1deg);
+}
+
+.karta--glowna {
+  --kropki-gora: 2.1rem;
+  --kropki-bok: 2rem;
+  --kalorie-gora: 1.7rem;
+  --kalorie-bok: 2rem;
+  --kalorie-rozmiar: 3.5rem;
+  --kalorie-czcionka: 0.9375rem;
+  --ilosc-tlo: var(--kolor-licznik);
+  --ilosc-odstep: 0.8rem 1.25rem;
+  --cena-rozmiar: 1.875rem;
+
+  flex: 0 1 45%;
+  padding: 2rem;
+  border: 1px solid var(--kolor-ramka);
+}
+
+.karta--glowna .karta__zdjecie {
+  align-self: center;
+  width: 58%;
+  max-width: 26rem;
+  height: auto;
+  margin: 3.5rem 0 1.5rem;
+}
+
+.karta--glowna .karta__nazwa {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+}
+
+.karta--glowna .karta__opis {
+  color: var(--kolor-tekst-opis);
+}
+
+.karta--glowna .karta__zamowienie {
+  margin-top: 0;
+  padding-top: 0.9rem;
+}
+
+.wartosci-odzywcze {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-family: var(--czcionka-interfejs);
+  font-size: 0.875rem;
+}
+
+.wartosci-odzywcze__pozycja {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--kolor-ramka);
+  border-radius: 0.6rem;
+}
+
+.karta--mala {
+  --kropki-gora: 1.55rem;
+  --kropki-bok: 1.2rem;
+  --kalorie-gora: 1.3rem;
+  --kalorie-bok: 1.2rem;
+  --kalorie-rozmiar: 2.75rem;
+  --kalorie-czcionka: 0.75rem;
+  --ilosc-tlo: var(--kolor-licznik-ciemny);
+  --ilosc-odstep: 0.6rem 0.9rem;
+  --cena-rozmiar: 1.375rem;
+
+  flex: 1 1 calc(50% - var(--odstep) / 2);
+  padding: 1.25rem;
+  background: var(--kolor-powierzchnia);
+  text-align: center;
+  transition:
+    transform var(--przejscie),
+    box-shadow var(--przejscie);
+}
+
+.karta--mala:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--cien-karty);
+}
+
+.karta--mala .karta__zdjecie {
+  width: 100%;
+  height: 6.25rem;
+  margin: 3.1rem 0 0.8rem;
+  object-fit: contain;
+}
+
+.karta--mala .karta__nazwa {
+  font-size: 1.375rem;
+}
+
+.karta--mala .karta__opis {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--kolor-tekst-szary);
+}
+
+.karta--mala .ilosc {
+  gap: 0.9rem;
+}
+
+@media (min-width: 1600px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --szerokosc-paska: 4.5rem;
+  }
+
+  .naglowek {
+    padding: 1.5rem 2rem;
+  }
+
+  .zawartosc {
+    padding: 0 2rem 2.5rem;
+  }
+
+  .produkty {
+    flex-direction: column;
+  }
+
+  .karta--glowna {
+    flex: 0 0 auto;
+  }
+
+  .inne-burgery__tytul {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-bottom: 0.9rem;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .karta--glowna {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .karta--glowna .karta__zdjecie {
+    flex: 0 0 42%;
+    width: 42%;
+    margin: 2rem 0 1rem;
+  }
+
+  .karta--glowna .karta__tresc {
+    flex: 1;
+    padding-top: 2.5rem;
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    padding-left: 0;
+  }
+
+  .naglowek {
+    position: static;
+    flex-wrap: wrap;
+    padding: 1.1rem 1.2rem 0;
+  }
+
+  .pasek-narzedzi {
+    position: static;
+    order: 1;
+    flex-direction: row;
+    gap: 0.5rem;
+    width: auto;
+    padding-top: 0;
+    border-right: 0;
+    background: none;
+  }
+
+  .przycisk-ikona--menu {
+    order: 0;
+    margin-top: 0;
+  }
+
+  .konto {
+    order: 2;
+    gap: 0.5rem;
+  }
+
+  .menu-glowne {
+    order: 3;
+    flex: 0 0 100%;
+    margin-top: 1.4rem;
+  }
+
+  .menu-glowne__lista {
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0 0.3rem;
+  }
+
+  .konto .przycisk {
+    padding: 0.75em 1.3em;
+    font-size: 0.9375rem;
+  }
+
+  .zawartosc {
+    padding: 1.6rem 1.2rem 2.5rem;
+  }
+
+  .karta--glowna {
+    --kropki-gora: 1.9rem;
+    --kropki-bok: 1.25rem;
+    --kalorie-gora: 1.2rem;
+    --kalorie-bok: 1.25rem;
+    --kalorie-rozmiar: 3.1rem;
+
+    padding: 1.25rem;
+    border-radius: var(--promien-sredni);
+  }
+
+  .karta--glowna .karta__zdjecie {
+    width: 90%;
+    margin: 3rem 0 1rem;
+  }
+
+  .karta--glowna .karta__nazwa {
+    font-size: 2rem;
+  }
+
+  .karta--glowna .karta__zamowienie {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .karta--glowna .przycisk--dodaj {
+    flex: 1 1 100%;
+    order: 3;
+    padding: 1em;
+  }
+
+  .karta--glowna .przycisk__tekst {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .inne-burgery {
+    margin-top: 0.5rem;
+  }
+
+  .inne-burgery__lista {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .karta--mala {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem;
+    border-radius: 1.4rem;
+    text-align: left;
+  }
+
+  .karta--mala .kropki {
+    display: none;
+  }
+
+  .karta--mala .karta__zdjecie {
+    flex: 0 0 28%;
+    width: 28%;
+    height: auto;
+    margin: 0;
+  }
+
+  .karta--mala .karta__tresc {
+    flex: 1 1 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.5rem;
+    min-width: 0;
+  }
+
+  .karta--mala .karta__nazwa {
+    flex: 1 1 auto;
+    order: 1;
+    font-size: 1.2rem;
+  }
+
+  .karta--mala .kalorie {
+    position: static;
+    order: 2;
+    flex-direction: row;
+    gap: 0.25rem;
+    width: auto;
+    height: auto;
+    border: 0;
+    background: none;
+    font-size: 0.8125rem;
+    color: var(--kolor-tekst-szary);
+  }
+
+  .karta--mala .kalorie__liczba,
+  .karta--mala .kalorie__jednostka {
+    font-size: inherit;
+    font-weight: 400;
+  }
+
+  .karta--mala .karta__opis {
+    flex: 1 1 100%;
+    order: 3;
+    font-size: 0.8125rem;
+  }
+
+  .karta--mala .karta__zamowienie {
+    flex: 1 1 100%;
+    order: 4;
+    gap: 0.5rem;
+    margin-top: 0.3rem;
+    padding-top: 0;
+  }
+
+  .karta--mala .ilosc {
+    gap: 0.65rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .karta--mala .cena {
+    font-size: 1.25rem;
+  }
+
+  .karta--mala .przycisk--koszyk {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .menu-glowne__lista {
+    gap: 0.4rem;
+    font-size: 0.9375rem;
+  }
+
+  .karta--mala .karta__nazwa {
+    font-size: 1.05rem;
+  }
+
+  .karta--mala .ilosc {
+    gap: 0.6rem;
+    padding: 0.5rem 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
